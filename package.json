@@ -1,0 +1,46 @@
+{
+  "name": "@dsh-external/dsh-tool-prose-audit",
+  "description": "Prose audit: find machine-sounding Chinese constructions with a regex rule table, and find habits with a word-frequency comparison against the rest of the corpus.",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "cordis-plugin",
+    "prose",
+    "style-check",
+    "word-frequency",
+    "jieba",
+    "latex",
+    "academic-writing"
+  ],
+  "files": [
+    "lib",
+    "python",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ]
+}

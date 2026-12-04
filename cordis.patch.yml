@@ -1,0 +1,24 @@
+# dsh-tool-prose-audit bundle patch.
+#
+# Inserts the host half: a `prose_audit` tool that reads a manuscript and
+# reports machine-sounding constructions and word-frequency tics. No browser
+# half, so this row is harmless in every profile.
+#
+# Install with: dsh plugin --profile <name> add D:/deepseek_harness/dsh-tool-prose-audit
+#
+# Dependencies, checked at mount and again by `prose_audit action=doctor`:
+#   - Python 3 on PATH (or `pythonPath` below)
+#   - jieba (python -m pip install jieba); without it word frequency degrades
+#     to bigram splitting and the tool says so
+#   - xelatex/biber are optional: only needed to confirm that LaTeX findings
+#     would actually fail the build
+#
+# Config (all optional):
+#   pythonPath     - explicit Python executable; wins over PATH discovery
+#   scriptPath     - explicit path to python/audit.py
+#   timeoutMs      - per-run wall clock (default 120000)
+#   maxOutputChars - stdout kept per run (default 200000)
+#   exposeTool     - register the prose_audit tool (default true)
+- insert:
+    - id: tool-prose-audit
+      name: '@dsh-external/dsh-tool-prose-audit'
