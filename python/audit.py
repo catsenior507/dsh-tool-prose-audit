@@ -27,6 +27,17 @@ import os
 import re
 import sys
 
+# Windows pipes Python's stdout through the console codepage (cp936 on a
+# Chinese install), which turns every Chinese character into mojibake for a
+# UTF-8 consumer. The caller also sets PYTHONIOENCODING; doing it here as well
+# means the script prints correctly when run by hand, which is where this was
+# first noticed.
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
 # --------------------------------------------------------------------------
 # LaTeX stripping
 # --------------------------------------------------------------------------
@@ -307,12 +318,12 @@ def compare(per_file):
             # A word seen twice in the whole corpus yields an enormous ratio
             # and no information. Require real presence on both sides before
             # calling a difference a difference.
-            if total[w] < 8 or other_c < 4:
+            if total[w] < 10 or other_c < 5:
                 continue
             rate_own = c / own["tokens"]
             rate_other = other_c / others_n
             ratio = rate_own / rate_other
-            if ratio >= 2.5 and c >= 5:
+            if ratio >= 4.0 and c >= 8:
                 flagged.append({
                     "file": p,
                     "word": w,
